@@ -7,4 +7,8 @@ sealed class Screen(val route: String) {
     }
     object Profile : Screen("profile")
     object Settings : Screen("settings")
+    object Schedule : Screen("schedule")
+    object ScheduleDetail : Screen("schedule_detail/{scheduleId}") {
+        fun createRoute(scheduleId: String) = "schedule_detail/$scheduleId"
+    }
 }
