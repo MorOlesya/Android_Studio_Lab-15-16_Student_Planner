@@ -10,6 +10,8 @@
 2. **Детали дисциплины (DetailsScreen)**
 3. **Профиль студента (ProfileScreen)**
 4. **Настройки (SettingsScreen)**
+5. **Расписание (ScheduleScreen)**
+6. **Детали занятия (ScheduleDetailScreen)**
 
 ## Используемые технологии
 
@@ -22,13 +24,13 @@
 
 Навигация между экранами организована через `NavHost` и `NavController`.
 
-Главный экран (Home)
-│
-├─ Клик по карточке дисциплины → Детали (Details)
-│
-├─ Нажатие на иконку профиля (TopAppBar) → Профиль (Profile)
-│
-└─ Нажатие на иконку настроек (TopAppBar) → Настройки (Settings)
+Список:
+- `home` — Главный экран
+  - `details` — Детали дисциплины
+- `profile` — Профиль студента
+- `settings` — Настройки
+- `schedule` — Расписание
+  - `schedule_detail` — Детали занятия
 
 ## Скриншоты основных экранов
 
@@ -43,6 +45,9 @@
 
 **Настройки**
 ![Настройки](app/img/step7_navigation_working_Morozova_4.png)
+
+**Расписание**
+![Расписание](app/img/task3_schedule_Morozova.png)
 
 ## Контрольные вопросы
 
