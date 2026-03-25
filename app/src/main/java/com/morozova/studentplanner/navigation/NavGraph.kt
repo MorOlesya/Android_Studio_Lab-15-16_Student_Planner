@@ -7,6 +7,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.morozova.studentplanner.data.sampleSchedule
 import com.morozova.studentplanner.ui_model.*
 
 @Composable
@@ -17,13 +18,15 @@ fun StudentPlannerNavHost(
         navController = navController,
         startDestination = Screen.Home.route,
         modifier = modifier
-    ){
+    ) {
         composable(route = Screen.Home.route) {
             HomeScreen(
                 onSubjectClick = { subjectId ->
-                    navController.navigate(Screen.Details.createRoute(subjectId)) },
+                    navController.navigate(Screen.Details.createRoute(subjectId))
+                },
                 onProfileClick = { navController.navigate(Screen.Profile.route) },
-                onSettingsClick = { navController.navigate(Screen.Settings.route) }
+                onSettingsClick = { navController.navigate(Screen.Settings.route) },
+                onScheduleClick = { navController.navigate(Screen.Schedule.route) }
             )
         }
         composable(
@@ -33,22 +36,48 @@ fun StudentPlannerNavHost(
                     type = NavType.StringType
                 }
             )
-        ){ backStackEntry ->
+        ) { backStackEntry ->
             val subjectId = backStackEntry.arguments?.getString("subjectId") ?: ""
             DetailsScreen(
                 subjectId = subjectId,
                 onNavigateBack = { navController.popBackStack() }
             )
         }
-        composable(route = Screen.Profile.route){
+        composable(route = Screen.Profile.route) {
             ProfileScreen(
                 onNavigateBack = { navController.popBackStack() }
             )
         }
-        composable(route = Screen.Settings.route){
+        composable(route = Screen.Settings.route) {
             SettingsScreen(
                 onNavigateBack = { navController.popBackStack() }
             )
+        }
+        composable(route = Screen.Schedule.route) {
+            ScheduleScreen(
+                onNavigateBack = { navController.popBackStack() },
+                onItemClick = { schedule ->
+                    navController.navigate(Screen.ScheduleDetail.createRoute(schedule.id))
+                }
+            )
+        }
+
+        composable(
+            route = Screen.ScheduleDetail.route,
+            arguments = listOf(
+                navArgument("scheduleId") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val scheduleId = backStackEntry.arguments?.getString("scheduleId")
+            val schedule = sampleSchedule.find { it.id == scheduleId }
+            if (schedule != null) {
+                ScheduleDetailScreen(
+                    scheduleItem = schedule,
+                    onNavigateBack = { navController.popBackStack() }
+                )
+            } else {
+                navController.popBackStack()
+            }
         }
     }
 }
